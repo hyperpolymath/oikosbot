@@ -15,3 +15,6 @@ Thumbs.db
 build/
 dist/
 dist-newstyle/
+
+# Agda interface files
+*.agdai
