@@ -14,6 +14,12 @@ Theory proofs whose home is this repository. The policy is
 to heal a stacked pull request after its parent lands: the oracle (merge with
 the old parent tip as base), plain `git merge`, and `git rebase --onto`.
 Origin: `hyperpolymath/.github` issue 13 and ruling D199.
+
+|`coq/MergeHeal.v`
+|The Rocq leg: the same definitions and theorems, proved again by hand.
+
+|`lean4/MergeHeal.lean`
+|The Lean leg: the same definitions and theorems, proved again by hand.
 |===
 
 == What `MergeHeal` proves
@@ -72,9 +78,40 @@ The module is a model. It proves nothing about git, GitHub or a bot.
 just proof-check
 ----
 
+== The Rocq and Lean legs
+
+Each leg states every Agda name of the table, with a hyphen written as an
+underscore (`oracle-faithful` is `oracle_faithful`). Each leg uses only its
+prelude or core: no standard library module and no Mathlib.
+
+`just proof-check` runs the three checkers. It does not run the axiom audit
+below.
+
 == Status
 
-Ungraded. There is no receipt, no Rocq leg and no Lean leg, and CI does not
-run the check. One observed local run: Agda 2.6.3 (Ubuntu 24.04 package
-`agda-bin` 2.6.3-1build1), 2026-12-05, flags
-`--safe --without-K --cubical-compatible`, exit 0, no standard library.
+Ungraded. There is no receipt, and CI does not run the checks. The statements
+of the three legs were compared by hand only; no tool reconciled them. A grade
+needs a receipt that the canon reader accepts.
+
+Observed local runs, 2026-12-05, each with exit 0:
+
+[cols="1,3,3",options="header"]
+|===
+|Leg |Checker |Axiom audit
+
+|Agda
+|Agda 2.6.3 (Ubuntu 24.04 package `agda-bin` 2.6.3-1build1), flags
+`--safe --without-K --cubical-compatible`, no standard library
+|`--safe` refuses a postulate
+
+|Rocq
+|Coq 8.18.0 (Ubuntu 24.04 package `coq` 8.18.0+dfsg-1build2)
+|`Print Assumptions`: closed under the global context for 16 results.
+`coqchk -o`: no axiom
+
+|Lean
+|Lean 4.29.0 (release archive of `leanprover/lean4`)
+|`#print axioms`: none for 17 theorems and 6 definitions
+|===
+
+These checkers are not the pinned estate toolchain.
