@@ -15,3 +15,11 @@ Thumbs.db
 build/
 dist/
 dist-newstyle/
+
+# Agda interface files
+*.agdai
+*.vo
+*.vok
+*.vos
+*.glob
+.*.aux

@@ -88,6 +88,17 @@ jobs:
         run: bash tests/test-action-arguments.sh
       - name: Check shell wrapper syntax
         run: bash -n bot-integration-affine/check.sh
+  action-image:
+    name: Action image pin resolves
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+      - name: Default image digest exists on GHCR (anonymous pull)
+        run: bash tests/test-action-image-resolves.sh
   security:
     name: Security Checks
     runs-on: ubuntu-latest
@@ -108,7 +119,7 @@ jobs:
           output: "trivy-results.sarif"
         continue-on-error: true
       - name: Upload Trivy scan results
-        uses: github/codeql-action/upload-sarif@v4.39.3
+        uses: github/codeql-action/upload-sarif@v4.39.5
         with:
           sarif_file: "trivy-results.sarif"
         continue-on-error: true
