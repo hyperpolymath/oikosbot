@@ -43,3 +43,5 @@ release-preflight:
 # Type-check the Agda theory proofs. Not part of `check`: CI has no Agda yet.
 proof-check:
     cd verification/proofs/agda && agda --safe --without-K --cubical-compatible MergeHeal.agda
+    cd verification/proofs/coq && coqc MergeHeal.v
+    cd verification/proofs/lean4 && lean MergeHeal.lean
