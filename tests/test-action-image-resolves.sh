@@ -14,7 +14,19 @@ for tool in curl jq; do
   command -v "$tool" >/dev/null || { echo "missing $tool" >&2; exit 2; }
 done
 
-image=$(sed -n "/^  image:$/,/^  [a-z-]*:$/s/^    default: '\(.*\)'$/\1/p" action.yml)
+# Read inputs.image.default whatever the indentation or YAML scalar style
+# (single-quoted, double-quoted or plain, optionally with a trailing comment).
+image=$(awk '
+  { match($0, /^ */); ind = RLENGTH }
+  !inimg && /^ *image: *$/ { inimg = 1; base = ind; next }
+  inimg && !/^ *(#.*)?$/ && ind <= base { exit }
+  inimg && /^ *default:/ {
+    v = $0; sub(/^ *default: */, "", v)
+    if (v ~ /^'\''/)      { sub(/^'\''/, "", v); sub(/'\'' *(#.*)?$/, "", v) }
+    else if (v ~ /^"/)    { sub(/^"/, "", v);    sub(/" *(#.*)?$/, "", v) }
+    else                  { sub(/ +#.*$/, "", v); sub(/ +$/, "", v) }
+    print v; exit
+  }' action.yml)
 [[ -n $image ]] || { echo "could not read inputs.image.default from action.yml" >&2; exit 2; }
 
 if [[ $image =~ ^ghcr\.io/([^@:]+)@(sha256:[0-9a-f]{64})$ ]]; then
