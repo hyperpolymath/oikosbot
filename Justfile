@@ -39,3 +39,7 @@ clean:
 # Evidence collection only, never an automatic release authorization.
 release-preflight:
     bash tools/ci/release-preflight.sh
+
+# Type-check the Agda theory proofs. Not part of `check`: CI has no Agda yet.
+proof-check:
+    cd verification/proofs/agda && agda --safe --without-K --cubical-compatible MergeHeal.agda

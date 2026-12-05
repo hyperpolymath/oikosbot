@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= Proofs
+
+Theory proofs whose home is this repository. The policy is
+`3-practice/PROOF-POLICY.adoc` in `hyperpolymath/standards`.
+
+[cols="1,3",options="header"]
+|===
+|Module |Contents
+
+|`agda/MergeHeal.agda`
+|A model of three-way merge on one region of a file. It compares three ways
+to heal a stacked pull request after its parent lands: the oracle (merge with
+the old parent tip as base), plain `git merge`, and `git rebase --onto`.
+Origin: `hyperpolymath/.github` issue 13 and ruling D199.
+|===
+
+== What `MergeHeal` proves
+
+. Merge is symmetric in its two sides.
+. Where the landing kept the parent value, the oracle keeps the child value
+  and has no conflict. This holds for whole trees also.
+. Where the parent did not change a region, plain merge equals the oracle.
+. Where parent and child both changed a region, plain merge reports a
+  conflict that the oracle does not have.
+. Where the child put a region back to the fork value, plain merge is clean
+  and differs from the oracle: the child change is lost.
+. On a landing that kept the parent tree, `rebase --onto` reproduces each
+  child tree and agrees with the oracle.
+. Off such a landing, `rebase --onto` and the oracle can both be clean and
+  differ.
+
+The module is a model. It proves nothing about git, GitHub or a bot.
+
+== Check
+
+[source,bash]
+----
+just proof-check
+----
+
+== Status
+
+Ungraded. There is no receipt, no Rocq leg and no Lean leg, and CI does not
+run the check. One observed local run: Agda 2.6.3 (Ubuntu 24.04 package
+`agda-bin` 2.6.3-1build1), 2026-12-05, flags
+`--safe --without-K --cubical-compatible`, exit 0, no standard library.
