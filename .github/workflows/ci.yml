@@ -88,6 +88,17 @@ jobs:
         run: bash tests/test-action-arguments.sh
       - name: Check shell wrapper syntax
         run: bash -n bot-integration-affine/check.sh
+  action-image:
+    name: Action image pin resolves
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+      - name: Default image digest exists on GHCR (anonymous pull)
+        run: bash tests/test-action-image-resolves.sh
   security:
     name: Security Checks
     runs-on: ubuntu-latest
