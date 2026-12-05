@@ -40,8 +40,7 @@ clean:
 release-preflight:
     bash tools/ci/release-preflight.sh
 
-# Check the theory proofs: the Agda source and its Rocq and Lean legs.
-# Not part of `check`: CI has no Agda, Rocq or Lean yet.
+# Check the theory proofs (Agda, Rocq and Lean legs). Not part of `check`: CI has no checker yet.
 proof-check:
     cd verification/proofs/agda && agda --safe --without-K --cubical-compatible MergeHeal.agda
     cd verification/proofs/coq && coqc MergeHeal.v
