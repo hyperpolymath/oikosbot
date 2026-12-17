@@ -1,18 +1,18 @@
 == `+oikosbot-fleet+` — optional gitbot-fleet bridge
 
-This crate is the *only* part of OikosBot that knows about
+This crate is the *only* part of Paretobot that knows about
 https://github.com/hyperpolymath/gitbot-fleet[`+hyperpolymath/gitbot-fleet+`].
-It converts OikosBot’s `+AnalysisResult+`s into the fleet’s
-shared-context `+Finding+`s so OikosBot can run as a fleet member.
+It converts Paretobot’s `+AnalysisResult+`s into the fleet’s
+shared-context `+Finding+`s so Paretobot can run as a fleet member.
 
 === Why it is excluded from the default workspace
 
-OikosBot and gitbot-fleet are *separate projects* (see
+Paretobot and gitbot-fleet are *separate projects* (see
 link:../../DISAMBIGUATION.adoc[`+../../DISAMBIGUATION.adoc+`]). To keep
 that boundary honest, the root `+Cargo.toml+` lists this crate under
 `+exclude+`, *not* `+members+`. As a result:
 
-* `+cargo build+` / `+cargo test+` at the repo root build OikosBot with
+* `+cargo build+` / `+cargo test+` at the repo root build Paretobot with
 *zero* dependency on gitbot-fleet.
 * This bridge is compiled only when you ask for it explicitly.
 
@@ -39,7 +39,7 @@ cargo run   --manifest-path crates/oikosbot-fleet/Cargo.toml -- <repo-path> [--c
 === Fleet identity
 
 The bridge publishes under its own *`+BotId::Oikosbot+`* identity, so
-the fleet distinguishes OikosBot from the separate, reserved
+the fleet distinguishes Paretobot from the separate, reserved
 `+sustainabot+` slot. This requires a `+gitbot-shared-context+` that
 provides the `+Oikosbot+` variant (added in gitbot-fleet alongside this
 change); build with a sibling gitbot-fleet that has it.

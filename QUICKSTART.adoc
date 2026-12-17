@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
-= OikosBot Quickstart
+= Paretobot Quickstart
 :icons: font
 
 *Alpha, advisory use only.* See link:docs/LAUNCH-READINESS.adoc[the launch hold]
@@ -39,4 +39,4 @@ bash tests/test-eclexia-adapter.sh
 
 The builtin Eclexia adapter does not execute arbitrary `.ecl`; native integration
 is explicitly unavailable. The self-analysis command is a demonstration, *not*
-a benchmark or proof that OikosBot itself is resource-efficient.
+a benchmark or proof that Paretobot itself is resource-efficient.

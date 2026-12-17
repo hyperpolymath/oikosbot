@@ -19,19 +19,19 @@ The following files in `.machine_readable/descriptiles/` contain structured proj
 
 ## Language Policy (Hyperpolymath Standard)
 
-> **Disambiguation (READ FIRST — see [`DISAMBIGUATION.adoc`](../DISAMBIGUATION.adoc)):** this repo is **OikosBot** and **only** OikosBot. Do not conflate it with two separate, similarly-named projects:
-> - **oikos** — the stock-flow-consistent economics *DSL* (crates `oikos-syntax`/`oikos-parser`/`oikos-desugar`/`oikos-check`). It lives in its **own** repo `hyperpolymath/oikos-economics-accounting-dsl`, **not here**. Do **not** add `oikos-*` DSL crates to this repo.
-> - **sustainabot** — a *reserved member slot* of `hyperpolymath/gitbot-fleet` (`bots/sustainabot/`). **Not here.** A misfiled copy of OikosBot once lived there; it was moved into this repo and renamed `sustainabot-*` → `oikosbot-*`. Do **not** reintroduce the `sustainabot` name here. (The `crates/oikosbot-fleet` bridge now publishes under its own `BotId::Oikosbot` identity — distinct from the fleet's reserved `BotId::Sustainabot` slot.)
+> **Disambiguation (READ FIRST — see [`DISAMBIGUATION.adoc`](../DISAMBIGUATION.adoc)):** this repo is **Paretobot** and **only** Paretobot. Do not conflate it with two separate, similarly-named projects:
+> - **oikos** — the stock-flow-consistent economics *DSL* (crates `oikos-syntax`/`oikos-parser`/`oikos-desugar`/`oikos-check`). It lives in its **own** repo `hyperpolymath/oikonomia`, **not here**. Do **not** add `oikos-*` DSL crates to this repo.
+> - **sustainabot** — a *reserved member slot* of `hyperpolymath/gitbot-fleet` (`bots/sustainabot/`). **Not here.** A misfiled copy of Paretobot once lived there; it was moved into this repo and renamed `sustainabot-*` → `oikosbot-*`. Do **not** reintroduce the `sustainabot` name here. (The `crates/oikosbot-fleet` bridge now publishes under its own `BotId::Oikosbot` identity — distinct from the fleet's reserved `BotId::Sustainabot` slot.)
 >
-> **Policy refresh 2026-06-19**: This repo has two surfaces, both OikosBot. (1) The **Rust analysis workspace** at the repo root — crates `oikosbot-*` (`oikosbot-cli`/`-analysis`/`-metrics`/`-sarif`/`-eclexia`, plus the optional, workspace-excluded `oikosbot-fleet` bridge). The default `cargo` workspace builds **standalone** with no dependency on gitbot-fleet. (2) **OikosBot's webhook bot** at `bot-integration-affine/` is **AffineScript** as of the 2026-05-28 legacy-shutoff (oikos#41) — the previous ReScript implementation at `bot-integration/` was removed in the same PR. Write no new ReScript or TypeScript here. MPL-1.0 / MPL-1.0-or-later are banned; rewrite to MPL-2.0 wherever encountered (DR-010 supersedes DR-002).
+> **Policy refresh 2026-06-19**: This repo has two surfaces, both Paretobot. (1) The **Rust analysis workspace** at the repo root — crates `oikosbot-*` (`oikosbot-cli`/`-analysis`/`-metrics`/`-sarif`/`-eclexia`, plus the optional, workspace-excluded `oikosbot-fleet` bridge). The default `cargo` workspace builds **standalone** with no dependency on gitbot-fleet. (2) **Paretobot's webhook bot** at `bot-integration-affine/` is **AffineScript** as of the 2026-05-28 legacy-shutoff (oikos#41) — the previous ReScript implementation at `bot-integration/` was removed in the same PR. Write no new ReScript or TypeScript here. MPL-1.0 / MPL-1.0-or-later are banned; rewrite to MPL-2.0 wherever encountered (DR-010 supersedes DR-002).
 
 ### ALLOWED Languages & Tools
 
 | Language/Tool | Use Case | Notes |
 |---------------|----------|-------|
-| **Rust** | OikosBot analysis workspace (`crates/oikosbot-*`) | Repo root; performance-critical. NOT the `oikos-*` DSL (separate repo). |
-| **AffineScript** (`.affine`) | OikosBot (`bot-integration-affine/`) | Affine types, dependent types, row polymorphism, extensible effects |
-| **Haskell** | OikosBot analyser backend (`analyzers/`) | Existing surface; pure analysis |
+| **Rust** | Paretobot analysis workspace (`crates/oikosbot-*`) | Repo root; performance-critical. NOT the `oikos-*` DSL (separate repo). |
+| **AffineScript** (`.affine`) | Paretobot (`bot-integration-affine/`) | Affine types, dependent types, row polymorphism, extensible effects |
+| **Haskell** | Paretobot analyser backend (`analyzers/`) | Existing surface; pure analysis |
 | **Bun** | JS runtime & package management (tier 1) | Default for all new work. Runs compiled ESM/JS directly — no bundler step. Uses an npm-compatible `package.json` plus `bun.lock` — both are expected, not anti-patterns. |
 | **Tauri 2.0+** | Mobile apps (iOS/Android) | Rust backend + web UI |
 | **Dioxus** | Mobile apps (native UI) | Pure Rust, React-like |
@@ -47,8 +47,8 @@ The following files in `.machine_readable/descriptiles/` contain structured proj
 
 | Banned | Replacement |
 |--------|-------------|
-| TypeScript | AffineScript (for OikosBot) / Rust (for DSL) |
-| ReScript | AffineScript (for OikosBot) / Rust (for DSL) |
+| TypeScript | AffineScript (for Paretobot) / Rust (for DSL) |
+| ReScript | AffineScript (for Paretobot) / Rust (for DSL) |
 | **ReScript** (new files) | **AffineScript** — the legacy `bot-integration/` ReScript was removed 2026-05-28 (oikos#41) |
 | JavaScript (new files) | AffineScript |
 | Deno | Bun |
@@ -98,9 +98,9 @@ Both are FOSS with independent governance (no Big Tech).
 
 ## Sustainable-Development Guidance
 
-Folded from the former `prompts/claude-code-instructions.md`. OikosBot's whole
+Folded from the former `prompts/claude-code-instructions.md`. Paretobot's whole
 purpose is an ecological & economic review lens; apply the same lens when writing
-or refactoring code here — these are also the principles OikosBot evaluates in the
+or refactoring code here — these are also the principles Paretobot evaluates in the
 repositories it monitors.
 
 ### 1. Carbon Awareness (weight 40%)

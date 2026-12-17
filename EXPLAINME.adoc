@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
-= OikosBot — EXPLAINME
+= Paretobot — EXPLAINME
 :toc: preamble
 :icons: font
 
 This file maps README.adoc claims to their implementation evidence for
-sceptical developers. OikosBot is a code-analysis GitHub/GitLab App — it is
+sceptical developers. Paretobot is a code-analysis GitHub/GitLab App — it is
 **not** the `oikos` economics DSL (separate repo
-https://github.com/hyperpolymath/oikos-economics-accounting-dsl[`oikos-economics-accounting-dsl`])
+https://github.com/hyperpolymath/oikonomia[`oikonomia`])
 nor the `sustainabot` fleet slot. See link:DISAMBIGUATION.adoc[`DISAMBIGUATION.adoc`].
 
 == "A code-analysis App that adds an ecological & economic review lens to PRs"
@@ -30,7 +30,7 @@ most complete surface; it was extracted from the former
 
 Caveat::
 The default `cargo` workspace excludes `crates/oikosbot-fleet` (the optional
-gitbot-fleet bridge) so OikosBot builds standalone with no dependency on
+gitbot-fleet bridge) so Paretobot builds standalone with no dependency on
 gitbot-fleet.
 
 == "AffineScript webhook receiver with HMAC verification"
@@ -118,7 +118,7 @@ wired in.
 
 [quote, README.adoc]
 ____
-OikosBot persists analysis results … in a single identity-consonance store,
+Paretobot persists analysis results … in a single identity-consonance store,
 VeriSimDB.
 ____
 
@@ -129,11 +129,11 @@ datastore block (REST endpoint + octad witness map), replacing the previous
 witness lives at link:databases/ontology/eco.ttl[`databases/ontology/eco.ttl`].
 The integration descriptor is
 link:.machine_readable/integrations/verisimdb.a2ml[`.machine_readable/integrations/verisimdb.a2ml`].
-VeriSimDB maps cleanly onto OikosBot's needs: the **graph + document** witnesses
+VeriSimDB maps cleanly onto Paretobot's needs: the **graph + document** witnesses
 subsume ArangoDB; the **semantic** witness subsumes Virtuoso/RDF.
 
 Caveat::
-This is *design + configuration only*. VeriSimDB is `v0.1.0` and OikosBot's
+This is *design + configuration only*. VeriSimDB is `v0.1.0` and Paretobot's
 runtime client is **deferred/gated** — no live persistence happens yet. The
 client (a Zig-FFI connector mirroring the `hpm-*` pattern, or a REST client from
 the AffineScript transport) is tracked on the link:ROADMAP.adoc[roadmap] and is
@@ -176,7 +176,7 @@ gated on VeriSimDB maturing and on the AffineScript transport (affinescript
 
 [CAUTION]
 ====
-*OikosBot is not deployed in production.* The pieces below are honest gaps, not
+*Paretobot is not deployed in production.* The pieces below are honest gaps, not
 finished features.
 ====
 

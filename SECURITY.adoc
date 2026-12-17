@@ -1,6 +1,6 @@
 == Security Policy
 
-_OikosBot_ adheres to *Rhodium Standard Repo (RSR)* principles,
+_Paretobot_ adheres to *Rhodium Standard Repo (RSR)* principles,
 emphasizing *reversibility, attestation, and minimal attack surfaces*.
 
 '''''
@@ -15,7 +15,7 @@ security updates.
 |===
 
 ____
-*Note*: OikosBot is in *early development*. Security updates are
+*Note*: Paretobot is in *early development*. Security updates are
 prioritized for the latest release.
 ____
 
@@ -60,7 +60,7 @@ snippets or *SHAKE256 hashes* of malicious inputs (if applicable).
 
 ==== Data Handling
 
-OikosBot processes: - *Source code* (for waste analysis). - *Dependency
+Paretobot processes: - *Source code* (for waste analysis). - *Dependency
 graphs* (economic/ecological impact). - *CI/CD configurations* (e.g.,
 GitLab pipelines). - *VoID/Dublin Core metadata* (interoperability with
 WordPress/Drupal).
