@@ -4,7 +4,7 @@
 :toc: macro
 
 Emits SARIF 2.1.0 from `AnalysisResult`s, so GitHub code scanning can ingest
-OikosBot's findings.
+Paretobot's findings.
 
 == Shape
 
@@ -26,7 +26,7 @@ OikosBot's findings.
   `pareto_status` / `pareto_score` / `pareto_dominated_by`, and — for
   pattern-table estimates — `resource_range` with `min`/`typical`/`max` per axis.
 * Suggestions ride in the message and in `properties`. There is deliberately no
-  SARIF `fix` object: OikosBot does not rewrite code.
+  SARIF `fix` object: Paretobot does not rewrite code.
 
 == What it does not do
 

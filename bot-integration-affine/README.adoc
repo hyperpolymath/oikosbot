@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
-= bot-integration-affine — OikosBot webhook receiver (AffineScript port)
+= bot-integration-affine — Paretobot webhook receiver (AffineScript port)
 :toc: macro
 :toclevels: 2
 
-*AffineScript port of the OikosBot webhook receiver, replacing the
+*AffineScript port of the Paretobot webhook receiver, replacing the
 legacy ReScript implementation that previously lived at `bot-integration/`
 in the combined Oikos repository.*
 
@@ -49,7 +49,7 @@ toc::[]
   modules in this package `use Externs` rather than redeclaring.
 
 `src/VeriSimClient.affine`::
-  DEFERRED scaffold for OikosBot's VeriSimDB client: the intended
+  DEFERRED scaffold for Paretobot's VeriSimDB client: the intended
   `extern fn verisimdb_*` contract + `pub fn` wrappers, mirroring
   `Externs.affine`. Not called on the live path; no `libverisim_client`
   exists yet. See `../docs/verisimdb-client.adoc`.

@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
-= OikosBot Documentation Map
+= Paretobot Documentation Map
 :toc: macro
 
-The single entry point to OikosBot's documentation, grouped by audience.
-OikosBot is an ecological & economic code-review GitHub/GitLab App (alpha,
-`0.1.0-dev`). It is **OikosBot** — not the `oikos` DSL, nor the `sustainabot`
+The single entry point to Paretobot's documentation, grouped by audience.
+Paretobot is an ecological & economic code-review GitHub/GitLab App (alpha,
+`0.1.0-dev`). It is **Paretobot** — not the `oikos` DSL, nor the `sustainabot`
 fleet slot (see link:../DISAMBIGUATION.adoc[DISAMBIGUATION]).
 
 == Start here (everyone)
 
-* link:../README.adoc[README] — what OikosBot is, and the repo layout.
+* link:../README.adoc[README] — what Paretobot is, and the repo layout.
 * link:../EXPLAINME.adoc[EXPLAINME] — what is *actually built* vs in-flight. Read this to calibrate expectations.
 * link:../DEBT.adoc[DEBT] — the debt register: licence, docs, code, proof and CI/CD, each item evidenced. Read alongside EXPLAINME; between them they are the honest account of the project.
 * link:../ARCHITECTURE.adoc[ARCHITECTURE] — the *target* platform design, scoring model, and tech stack. Several components in it were never built; the document now flags which.
@@ -19,7 +19,7 @@ fleet slot (see link:../DISAMBIGUATION.adoc[DISAMBIGUATION]).
 
 * link:superpowers/specs/2026-08-03-estate-economics-design.md[Design spec] — why the unit of analysis is the estate rather than the diff, and how DEA supplies allocative and productive efficiency.
 * link:superpowers/notes/2026-08-03-round-one-verification.md[Verification record] — the six checks round one had to pass, with results, including the falsifier that would have sunk the premise.
-* https://github.com/hyperpolymath/oikosbot-estate[`oikosbot-estate`] — the snapshot dataset repository (Parquet + `analysis.json` + rendered report).
+* https://github.com/hyperpolymath/paretobot-estate[`paretobot-estate`] — the snapshot dataset repository (Parquet + `analysis.json` + rendered report).
 
 == For developers
 
@@ -62,7 +62,7 @@ fleet slot (see link:../DISAMBIGUATION.adoc[DISAMBIGUATION]).
 
 * link:GITHUB_APP_SETUP.adoc[GitHub App setup] — install and configure the App.
 * link:../SECURITY.md[SECURITY] — vulnerability reporting and data handling.
-* link:usage.adoc[Using OikosBot] — action inputs, the three modes, what each
+* link:usage.adoc[Using Paretobot] — action inputs, the three modes, what each
   verdict and confidence level means, the SARIF shape, `.oikos.yml`
   configuration, `BOT_MODE`, and a troubleshooting table.
 * link:../DEPLOY.adoc[Advisory rollout and App production hold]; operational parity remains unverified.
@@ -83,7 +83,7 @@ The canonical project state and decisions live in `.machine_readable/descriptile
   was verified. Includes the standing caveat that resource figures are static
   estimates, that heuristic checks return no-check, and that no table row has
   a calibration receipt.
-* link:COMPARISON-climate-warrior.adoc[**OikosBot vs Climate Warrior**] —
+* link:COMPARISON-climate-warrior.adoc[**Paretobot vs Climate Warrior**] —
   positioning against the nearest GitHub Marketplace neighbour.
 
 == Concepts (to engage fully, beyond setup)
@@ -95,9 +95,9 @@ The canonical project state and decisions live in `.machine_readable/descriptile
 * **Provenance & the PMPL license** — link:../PALIMPSEST.adoc[PALIMPSEST].
 
 _Remaining audience-depth gaps: the README→`docs/` split and the end-to-end
-build walkthrough in link:https://github.com/hyperpolymath/oikosbot/issues/16[#16],
+build walkthrough in link:https://github.com/hyperpolymath/paretobot/issues/16[#16],
 and the production deploy runbook in
-link:https://github.com/hyperpolymath/oikosbot/issues/17[#17]._
+link:https://github.com/hyperpolymath/paretobot/issues/17[#17]._
 
 == Handoff
 

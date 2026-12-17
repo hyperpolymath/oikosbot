@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
-= Disambiguation: oikos vs OikosBot vs sustainabot
+= Disambiguation: Oikonomia vs Paretobot vs sustainabot
 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 :toc: macro
 :icons: font
@@ -20,14 +20,14 @@ toc::[]
 | **oikos**
 | A DSL — a typed compiler for stock-flow consistent (SFC) macroeconomic /
   accounting models.
-| Its own top-level repo: `hyperpolymath/oikos-economics-accounting-dsl`.
+| Its own top-level repo: `hyperpolymath/oikonomia`.
 | Rust (compiler crates `oikos-syntax`, `oikos-parser`, `oikos-desugar`,
   `oikos-check`).
 
-| **OikosBot** (this repo)
+| **Paretobot** (this repo)
 | A code-analysis GitHub/GitLab App that adds an *ecological & economic* review
   lens to pull requests.
-| Its own top-level repo: `hyperpolymath/oikosbot`.
+| Its own top-level repo: `hyperpolymath/paretobot`.
 | Rust workspace (`crates/oikosbot-*`) + Haskell analyzer + AffineScript bot.
 
 | **sustainabot**
@@ -47,18 +47,18 @@ unrelated.
 
 `oikos` is a programming language / compiler for stock-flow consistent economic
 models. It is **not a bot** and has **nothing to do** with code analysis. It
-lives in its own repository, `hyperpolymath/oikos-economics-accounting-dsl`, and
+lives in its own repository, `hyperpolymath/oikonomia`, and
 its crates are namespaced `oikos-*` (e.g. `oikos-parser`).
 
-=== OikosBot — this repository
+=== Paretobot — this repository
 
-`OikosBot` is the eco/econ code-analysis App. Its Rust crates are namespaced
+`Paretobot` is the eco/econ code-analysis App. Its Rust crates are namespaced
 `oikosbot-*` (`oikosbot-cli`, `oikosbot-analysis`, `oikosbot-metrics`,
 `oikosbot-sarif`, `oikosbot-eclexia`, and the optional `oikosbot-fleet` bridge).
 
 [IMPORTANT]
 ====
-OikosBot crates use the `oikosbot-` prefix, **never** `oikos-` (that namespace
+Paretobot crates use the `oikosbot-` prefix, **never** `oikos-` (that namespace
 belongs to the DSL) and **never** `sustainabot-` (that belongs to the fleet
 slot). Do not reintroduce either prefix here.
 ====
@@ -72,7 +72,7 @@ home for full standalone products.
 
 == What went wrong (and how this was fixed)
 
-A full incarnation of **OikosBot** was once committed *inside* gitbot-fleet at
+A full incarnation of **Paretobot** was once committed *inside* gitbot-fleet at
 `bots/sustainabot/` — a Rust workspace named `sustainabot-*`, a Haskell
 analyzer, an AffineScript bot, containers, policies, and fuzz targets. That was
 a misfiling: a whole standalone product had been vendored into one fleet bot's
@@ -81,9 +81,9 @@ slot, and it had even grown a hard `path` dependency back into
 
 The fix:
 
-. The implementation was **moved here** (`hyperpolymath/oikosbot`) and renamed
+. The implementation was **moved here** (`hyperpolymath/paretobot`) and renamed
   `sustainabot-*` → `oikosbot-*`.
-. The fleet coupling was severed: the default OikosBot workspace builds with
+. The fleet coupling was severed: the default Paretobot workspace builds with
   **no** dependency on gitbot-fleet. The only bridge,
   link:crates/oikosbot-fleet/README.md[`oikosbot-fleet`], is *excluded* from the
   default workspace and built only on demand.
@@ -99,7 +99,7 @@ The fix:
 * **No vendoring of standalone products into `gitbot-fleet/bots/<name>/`.** A
   fleet bot directory is a *thin adapter*, not a home for an entire project. See
   `gitbot-fleet/bots/sustainabot/README.md`.
-* **No path dependencies escaping the repository.** OikosBot must build from a
+* **No path dependencies escaping the repository.** Paretobot must build from a
   clean checkout with no sibling repos present (the `oikosbot-fleet` bridge is
   the sole, explicitly-excluded exception).
 * When in doubt about which "oikos" thing is meant, **link to this file**.

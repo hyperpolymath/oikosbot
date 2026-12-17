@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
-= OikosBot
+= Paretobot
 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 v0.1.0-dev
 :icons: font
 
 Ecological and economic code-analysis tooling: Rust source-pattern analysis,
 SARIF reports, advisory Pareto comparisons, and read-only estate telemetry/DEA.
-OikosBot is *not* the `oikos` economics DSL or the `sustainabot` fleet slot:
+Paretobot is *not* the Oikonomia economics DSL or the `sustainabot` fleet slot:
 link:DISAMBIGUATION.adoc[disambiguation].
 
 [IMPORTANT]
@@ -75,7 +75,7 @@ energy/carbon/imputed cost remain estimates. DEA is relative to the selected
 peers, inputs and output proxies—not causal ecological impact. Partial collection
 fails explicitly; capped histories and old staging files still require review.
 Snapshots belong outside this source repository, for example in
-https://github.com/hyperpolymath/oikosbot-estate[`oikosbot-estate`].
+https://github.com/hyperpolymath/paretobot-estate[`paretobot-estate`].
 
 == Layout and checks
 

@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
-= OikosBot Roadmap
+= Paretobot Roadmap
 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 v0.1.0-dev, 2026-06-19
 :toc: left
 :toclevels: 2
 :icons: font
 
-This roadmap tracks OikosBot, the ecological and economic code-analysis app.
+This roadmap tracks Paretobot, the ecological and economic code-analysis app.
 The Oikos economics accounting DSL now lives in
-https://github.com/hyperpolymath/oikos-economics-accounting-dsl[`hyperpolymath/oikos-economics-accounting-dsl`].
+https://github.com/hyperpolymath/oikonomia[`hyperpolymath/oikonomia`].
 
 Status legend: `done` | `in-progress` | `blocked` | `planned`
 
@@ -38,8 +38,8 @@ Status legend: `done` | `in-progress` | `blocked` | `planned`
 * [x] `.oikos.yml` config support in the CLI (`--config` + auto-discovery):
   mode, thresholds, exclude globs, languages — makes the estate consumer
   configs and the governance workflow's `--config` flag real
-* [x] Composite GitHub Action (`action.yml`, container-based) — OikosBot
-  consumable as `uses: hyperpolymath/oikosbot@<ref>`; Marketplace-shaped
+* [x] Composite GitHub Action (`action.yml`, container-based) — Paretobot
+  consumable as `uses: hyperpolymath/paretobot@<ref>`; Marketplace-shaped
 * [x] Marketplace positioning doc: `docs/COMPARISON-climate-warrior.adoc`
 * [x] publish-image root-caused: GHCR `oikos` package lacked Actions write
   access for this repo (`permission_denied: write_package`); fixed by owner
@@ -57,7 +57,7 @@ Status legend: `done` | `in-progress` | `blocked` | `planned`
 * [x] `oikosbot estate collect|analyse|report` — resumable collection,
   deterministic analysis, markdown/JSON reporting.
 * [x] Snapshot dataset repository
-  https://github.com/hyperpolymath/oikosbot-estate[`oikosbot-estate`].
+  https://github.com/hyperpolymath/paretobot-estate[`paretobot-estate`].
 * [x] *First `Measured` data in the project's history* — wall-clock minutes
   from the GitHub API.
 * [x] Premise falsified before building on it: `pearson(wall_minutes,
@@ -92,11 +92,11 @@ telemetry coverage. **Requires snapshot #2.**
 
 * [ ] *Consumer lockfile sweep (P1)* — 15 estate repositories carry
   `oikosbot.yml` merged and pinned, but each needs its own Actions lockfile
-  before the workflow can start. OikosBot is installed everywhere and running
+  before the workflow can start. Paretobot is installed everywhere and running
   nowhere; this is the highest-value follow-up.
 * [ ] *PR decoration (P2)* — a single updated-in-place comment with a verdict
   header and honest estimated/measured counts. The one table stake every
-  comparable product has and OikosBot lacks; SARIF-to-code-scanning is not a
+  comparable product has and Paretobot lacks; SARIF-to-code-scanning is not a
   substitute, because it does not gate merges and reviewers do not open the
   Security tab during review. Blocked on nothing.
 * [ ] Stabilize the analyzer request and response schema

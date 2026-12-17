@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
-= OikosBot vs Climate Warrior: positioning
+= Paretobot vs Climate Warrior: positioning
 :toc: macro
 :icons: font
 
@@ -19,19 +19,19 @@ The two products share the Software Carbon Intensity (SCI) vocabulary and
 almost nothing else. **Climate Warrior is a storage product with carbon
 telemetry** — a GitHub App (category: API Management) that turns repositories
 into versioned JSON document stores ("energy-efficient databases") and records
-SCI for its own operations, mainly lambda executions. **OikosBot is a code
+SCI for its own operations, mainly lambda executions. **Paretobot is a code
 analyzer with an economics engine** — it reads your source, estimates
 per-function carbon/energy/time/memory, and renders a *Pareto verdict* on
 every change: improvement, regression, or a trade-off that must be documented.
 
 They are not substitutes. A team could run both without overlap: Climate
-Warrior to store documents with an SCI ledger, OikosBot to review code.
+Warrior to store documents with an SCI ledger, Paretobot to review code.
 
 == Matrix
 
 [cols="1,2,2",options="header"]
 |===
-| Dimension | OikosBot | Climate Warrior
+| Dimension | Paretobot | Climate Warrior
 
 | What it is
 | Code-analysis CLI + GitHub Action (GitHub App planned; AffineScript
@@ -85,7 +85,7 @@ Warrior to store documents with an SCI ledger, OikosBot to review code.
 | Free tier ("Squire"); ~16 installs at time of writing
 |===
 
-== What OikosBot does not do (honesty section)
+== What Paretobot does not do (honesty section)
 
 * Estimates are **static** today, not measurements: a recognised pattern is
   priced from the calibration table (`Calibrated`), and anything unclassified
@@ -100,12 +100,12 @@ Warrior to store documents with an SCI ledger, OikosBot to review code.
 * Language coverage is Rust / JavaScript / Python; listed-but-unsupported
   languages in `.oikos.yml` are ignored loudly, never silently.
 * Climate Warrior's document-storage use case is entirely out of scope:
-  OikosBot stores nothing about your repository (until the optional
+  Paretobot stores nothing about your repository (until the optional
   VeriSimDB layer lands, and then only where configured).
 
 == Positioning takeaway
 
-If a Marketplace listing is pursued, OikosBot belongs in **code quality /
+If a Marketplace listing is pursued, Paretobot belongs in **code quality /
 security (code scanning)** next to linters and SAST tools — not in the
 sustainability-storage niche where Climate Warrior sits. Its differentiator
 is not "we mention carbon" but the **economics**: making every PR answer

@@ -5,7 +5,7 @@
 
 Estate-level telemetry: collect GitHub Actions run history, derive energy,
 carbon and cost from it, and write Parquet + JSON snapshots. This is the one
-part of OikosBot that measures rather than estimates.
+part of Paretobot that measures rather than estimates.
 
 == Modules
 
@@ -31,7 +31,7 @@ energy, carbon and imputed cost are `Estimated` from `Assumptions`, not calibrat
 
 It never gates anything: `oikosbot estate` reports. Enforcement lives in the
 per-file `check`/`compare` path. Snapshots are written outside this repository
-(`hyperpolymath/oikosbot-estate`) so the tool never silently measures a corpus
+(`hyperpolymath/paretobot-estate`) so the tool never silently measures a corpus
 that contains itself.
 
 == Tests

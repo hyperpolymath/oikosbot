@@ -57,30 +57,30 @@ No issue is closed on the strength of authored-but-unexecuted tests.
 [cols="1,2,3",options="header"]
 |===
 |Issue |Disposition |Remaining acceptance evidence
-|https://github.com/hyperpolymath/oikosbot/issues/12[#12 taxonomy vocabulary]
+|https://github.com/hyperpolymath/paretobot/issues/12[#12 taxonomy vocabulary]
 |Proposal implemented: NEUROSYM canonical; wish / preventive / externalities.
 |Owner review of the deontic interpretation. A `must` label is not authority.
-|https://github.com/hyperpolymath/oikosbot/issues/16[#16 developer docs]
+|https://github.com/hyperpolymath/paretobot/issues/16[#16 developer docs]
 |Thin README, architecture/policy routing, contributing/build guide and launch checklist.
 |Check links/rendering and execute the multi-toolchain walkthrough. No claim that scaffolds build.
-|https://github.com/hyperpolymath/oikosbot/issues/17[#17 user docs]
+|https://github.com/hyperpolymath/paretobot/issues/17[#17 user docs]
 |Usage, exit semantics, score limitations, modes, policies and deployment hold documented.
 |A production App runbook requires a real listener, tested orchestration and operations evidence.
-|https://github.com/hyperpolymath/oikosbot/issues/18[#18 taxonomy transport]
+|https://github.com/hyperpolymath/paretobot/issues/18[#18 taxonomy transport]
 |Pattern rules carry typed tags through JSON/SARIF; old input defaults to no taxonomy.
 |Execute tests; classify synthetic policy/security/dependency rules deliberately and wire App comments.
-|https://github.com/hyperpolymath/oikosbot/issues/48[#48 calibration]
+|https://github.com/hyperpolymath/paretobot/issues/48[#48 calibration]
 |Wiring existed, but evidence promotion was unsound. Retain bands; downgrade unsupported claims.
 |Reproducible calibration corpus, sampling, hardware/workloads, holdouts, error analysis,
 per-axis propagation and reviewed before/after results. A range alone does not earn calibration.
-|https://github.com/hyperpolymath/oikosbot/issues/81[#81 tests/benchmarks]
+|https://github.com/hyperpolymath/paretobot/issues/81[#81 tests/benchmarks]
 |Added numeric/cycle, CLI clean/firing/no-check, scoped-contract, pagination and image-smoke controls.
 |Full SARIF schema validation, *composite Action* and digest/provenance release tests,
 mutation, shrinking properties, real fuzz targets, compatibility and frozen benchmarks remain open.
-|https://github.com/hyperpolymath/oikosbot/issues/82[#82 future interfaces]
+|https://github.com/hyperpolymath/paretobot/issues/82[#82 future interfaces]
 |Applicability respected: no fabricated Idris2/Zig/Hexadeca proof scaffolds.
 |Reassess when an owned foreign interface is introduced. Upstream AffineScript FFI
-use is not an OikosBot ABI proof. Canonical Hexadeca authority is still unlocated here.
+use is not an Paretobot ABI proof. Canonical Hexadeca authority is still unlocated here.
 |===
 
 == Release gates (must all have receipts for the proposed release)
@@ -184,9 +184,9 @@ release review. Semver tags must not be created until the outstanding gates pass
 
 == PR verification attempt — 2026-09-26
 
-https://github.com/hyperpolymath/oikosbot/pull/110[PR #110] is open, not merged.
+https://github.com/hyperpolymath/paretobot/pull/110[PR #110] is open, not merged.
 The first GitHub CI attempt
-https://github.com/hyperpolymath/oikosbot/actions/runs/36267202433[36267202433]
+https://github.com/hyperpolymath/paretobot/actions/runs/36267202433[36267202433]
 was rejected before jobs existed: *“Actor is not allowed to trigger Actions
 workflows.”* No Rust, Haskell or container test receipt was obtained. See
 link:HANDOFF.adoc[the handoff] for the owner action and safe continuation steps.

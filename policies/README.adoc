@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
-= OikosBot Policies (Eclexia)
+= Paretobot Policies (Eclexia)
 
-OikosBot's policies are written in *Eclexia* (`.ecl`) — a resource-bounded
+Paretobot's policies are written in *Eclexia* (`.ecl`) — a resource-bounded
 policy DSL whose evaluator has provable energy/carbon budgets, so the analyser
 is cheaper to run than the code it analyses. They are evaluated by
 link:../crates/oikosbot-eclexia[`crates/oikosbot-eclexia`].
