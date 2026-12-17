@@ -5,11 +5,11 @@
 
 == Current integration status — 2026-09-26
 
-*PR: https://github.com/hyperpolymath/oikosbot/pull/110[#110]. Not merged.*
+*PR: https://github.com/hyperpolymath/paretobot/pull/110[#110]. Not merged.*
 The owner requested creation and merge, but required verification could not run.
 Initial head `6103004cd498a12954d4f34675157f43ac2b6ce6` was pushed successfully.
 The CI run
-https://github.com/hyperpolymath/oikosbot/actions/runs/36267202433[36267202433]
+https://github.com/hyperpolymath/paretobot/actions/runs/36267202433[36267202433]
 ended in `startup_failure`, with zero jobs and this annotation:
 
 [quote]
@@ -45,7 +45,7 @@ to switch branches or push to this PR's head from a differently bound session.
 
 == Start here
 
-Continue the OikosBot launch-hardening work, not a launch. Read, in order:
+Continue the Paretobot launch-hardening work, not a launch. Read, in order:
 
 . `0-AI-MANIFEST.a2ml` and `.claude/CLAUDE.md`.
 . `.machine_readable/descriptiles/STATE.a2ml`, especially the latest dated session.
@@ -57,9 +57,9 @@ Locate the hardening PR and verify its current state rather than assuming a merg
 
 [source,shell]
 ----
-gh pr list --repo hyperpolymath/oikosbot --state all --head arena/01a0df1f-oikosbot
-gh run list --repo hyperpolymath/oikosbot --limit 15
-gh issue list --repo hyperpolymath/oikosbot --state open
+gh pr list --repo hyperpolymath/paretobot --state all --head arena/01a0df1f-oikosbot
+gh run list --repo hyperpolymath/paretobot --limit 15
+gh issue list --repo hyperpolymath/paretobot --state open
 ----
 
 Do not close issues merely because a checkbox has source code behind it. Review

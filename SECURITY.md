@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-OikosBot is in early development. Only the latest published minor release and
+Paretobot is in early development. Only the latest published minor release and
 the current `main` branch receive security fixes.
 
 ## Reporting a vulnerability

@@ -4,7 +4,7 @@
 = GitHub App Setup Guide
 
 This guide explains how to create and configure a GitHub App for Oikos Bot.
-Canonical home: `https://github.com/hyperpolymath/oikosbot`.
+Canonical home: `https://github.com/hyperpolymath/paretobot`.
 If you found an older `gitbot-fleet` blob link, treat it as stale and use this repo instead.
 
 == Prerequisites

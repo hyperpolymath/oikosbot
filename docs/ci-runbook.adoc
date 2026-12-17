@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
-= OikosBot CI Runbook
+= Paretobot CI Runbook
 :toc: macro
 :icons: font
 
@@ -104,14 +104,14 @@ failing with EOF) the check-run **annotations** API is the reliable channel:
 [source,shell]
 ----
 # Resolve the run for a commit, then the job, then its annotations
-gh api repos/hyperpolymath/oikosbot/actions/runs?head_sha=<sha> \
+gh api repos/hyperpolymath/paretobot/actions/runs?head_sha=<sha> \
   --jq '.workflow_runs[] | "\(.name) \(.id) \(.conclusion)"'
 
 # The failing job's id (pick the job whose NAME matches the failing check)
-gh api repos/hyperpolymath/oikosbot/actions/runs/<run_id>/jobs \
+gh api repos/hyperpolymath/paretobot/actions/runs/<run_id>/jobs \
   --jq '.jobs[] | "\(.name) \(.id) \(.conclusion)"'
 
-gh api repos/hyperpolymath/oikosbot/check-runs/<job_id>/annotations \
+gh api repos/hyperpolymath/paretobot/check-runs/<job_id>/annotations \
   --jq '.[].message'
 ----
 
