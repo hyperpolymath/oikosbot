@@ -103,3 +103,12 @@ The fix:
   clean checkout with no sibling repos present (the `oikosbot-fleet` bridge is
   the sole, explicitly-excluded exception).
 * When in doubt about which "oikos" thing is meant, **link to this file**.
+
+
+== Rename ruling (17/12/2026)
+
+* DSL: `oikos-economics-accounting-dsl` -> *Oikonomia* (`oikonomia`).
+* Bot: `oikosbot` -> *Paretobot* (`paretobot`).
+* `oikosbot-estate`: rename decision still needed (candidate `paretobot-estate`).
+* `sustainabot` fleet slot: unchanged by this ruling.
+Repository renames are maintainer Settings actions; old URLs redirect after rename. This file records the ruling, it does not itself rename anything.
