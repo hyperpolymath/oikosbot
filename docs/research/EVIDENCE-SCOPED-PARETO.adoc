@@ -134,7 +134,7 @@ supply normative weights.
 * *Eclexia*: dimensional resource types, hard `requires` constraints, adaptive
   solutions and shadow prices are directly relevant. Prices are marginal values
   relative to constraints/model; they do not cancel ecological ceilings. The
-  OikosBot native adapter remains unavailable and the builtin evaluator does not
+  Paretobot native adapter remains unavailable and the builtin evaluator does not
   execute arbitrary `.ecl`. Do not imply full Eclexia semantics are integrated.
 * *Residual Evidence Types*: `world + observation equality + E(world)` is the
   closest formulation for claims true across all admissible candidates. Preserve
@@ -233,8 +233,8 @@ Concrete Eclexia implementation inspected at the pinned revision:
 `runtime/eclexia-runtime/src/adaptive.rs`, especially
 `SolutionCandidate::meets_budget` and `AdaptiveDecisionEngine::select_best`.
 It already filters candidates by resource budget *before* weighted/shadow-price
-selection. Thus feasibility-before-preference is not a new OikosBot invention.
+selection. Thus feasibility-before-preference is not a new Paretobot invention.
 That implementation also uses ordinary floating-point comparisons; those are
-not a substitute for finite-value validation or measurement evidence. OikosBot's
+not a substitute for finite-value validation or measurement evidence. Paretobot's
 experimental boundary rejects non-finite values rather than inheriting a
 comparison's fallback-to-equality behavior. No upstream patch or proof is claimed.

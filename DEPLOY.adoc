@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
-= OikosBot deployment boundaries and containment
+= Paretobot deployment boundaries and containment
 
 *No general-launch or production App approval.* The Action/CLI container is a
 batch analyzer, not an HTTP webhook receiver. Existing published artifacts may
