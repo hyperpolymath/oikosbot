@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
-= OikosBot ↔ VeriSimDB Client (design)
+= Paretobot ↔ VeriSimDB Client (design)
 :toc: macro
 :icons: font
 :source-highlighter: rouge
@@ -14,9 +14,9 @@ toc::[]
 
 == Scope
 
-OikosBot persists analysis results, code-relationship graphs, and the eco/econ
+Paretobot persists analysis results, code-relationship graphs, and the eco/econ
 knowledge base into a single VeriSimDB identity-consonance store. One identity is
-an *octad* of modal witnesses; OikosBot uses graph, document, semantic, vector,
+an *octad* of modal witnesses; Paretobot uses graph, document, semantic, vector,
 temporal, and provenance (not tensor or spatial). The client is the seam between
 the AffineScript bot (`bot-integration-affine/`) and VeriSimDB's API.
 
@@ -50,11 +50,11 @@ Source of truth for the wire format: `connectors/shared/openapi/verisim-api-v1.y
 
 == Operation map (OpenAPI → client)
 
-OikosBot-relevant operations only (spatial + normalizer omitted unless noted):
+Paretobot-relevant operations only (spatial + normalizer omitted unless noted):
 
 [cols="2,2,3",options="header"]
 |===
-| VeriSimDB operation | REST | OikosBot use
+| VeriSimDB operation | REST | Paretobot use
 
 | `healthCheck` | `GET /health` | readiness probe before a run
 | `createOctad` | `POST /octads` | write a new analysis record (octad)
@@ -73,7 +73,7 @@ OikosBot-relevant operations only (spatial + normalizer omitted unless noted):
 
 == Octad mapping
 
-OikosBot data → VeriSimDB witnesses (see `integrations/verisimdb.a2ml`):
+Paretobot data → VeriSimDB witnesses (see `integrations/verisimdb.a2ml`):
 
 * *graph* — code-dependency edges / relationships (was ArangoDB)
 * *document* — analysis records, project metadata (was ArangoDB)

@@ -166,5 +166,5 @@ Based on analysis of this repository:
 
 ---
 
-*This file is maintained by [Oikos Bot](https://github.com/hyperpolymath/oikosbot).
+*This file is maintained by [Oikos Bot](https://github.com/hyperpolymath/paretobot).
 Last updated: {{timestamp}}*
