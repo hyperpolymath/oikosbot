@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
-= OikosBot — Debt Register
+= Paretobot — Debt Register
 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 :toc: preamble
 :toclevels: 2
@@ -131,19 +131,19 @@ Wiki pages are not part of the repository tree, so this entry could not be
 confirmed from the checkout and is recorded as claimed rather than verified.
 
 | `HYGIENE` | *Taxonomy vocabulary collision* (issue
-https://github.com/hyperpolymath/oikosbot/issues/12[#12]):
+https://github.com/hyperpolymath/paretobot/issues/12[#12]):
 `META.a2ml [maintenance-axes]` and `NEUROSYM.a2ml [finding-taxonomy]` define
 overlapping-but-different vocabularies for the same concept. Unreconciled.
 
 | `HYGIENE` | *`config/oikos.yaml` advertises capabilities that do not exist* —
 PR comments, a dashboard on `:8080`, OTel export, Slack/email notification, a
 praxis loop. The loader parses and silently discards them. Mitigated in
-https://github.com/hyperpolymath/oikosbot/pull/59[#59] by marking each block
+https://github.com/hyperpolymath/paretobot/pull/59[#59] by marking each block
 `ASPIRATIONAL`; the blocks themselves remain.
 
 | `HYGIENE` | *Open docs issues*
-https://github.com/hyperpolymath/oikosbot/issues/16[#16] (split README into a
-docs tree) and https://github.com/hyperpolymath/oikosbot/issues/17[#17]
+https://github.com/hyperpolymath/paretobot/issues/16[#16] (split README into a
+docs tree) and https://github.com/hyperpolymath/paretobot/issues/17[#17]
 (end-user guide: interpreting findings, SARIF, policy customisation) are
 substantially addressed but not closed. `docs/README.adoc` is now a
 documentation map, and 2026-09-26 added `docs/usage.adoc` (interpreting
@@ -191,7 +191,7 @@ term — so those units no longer collapse the frontier. Units with **no**
 recognised pattern still take the naive path below and remain collinear.
 
 | — | *Resolved 2026-09-26:* *`calibration.rs` had zero callers* (issue
-https://github.com/hyperpolymath/oikosbot/issues/48[#48]).
+https://github.com/hyperpolymath/paretobot/issues/48[#48]).
 `Analyzer::estimate_resources()` now maps a detected pattern onto
 an `OperationKind` via `calibration::operation_for_pattern` and prices it with
 `estimate_operation`, whose `ResourceRange` carries the min/typical/max band
@@ -207,7 +207,7 @@ Findings built on a recognised pattern now carry
 undocumented calibrated regression. Proven by
 `crates/oikosbot-cli/tests/check_gate.rs` against the real binary. Heuristic
 findings still cannot block, and the refusal stays loud (`::warning::`), as
-https://github.com/hyperpolymath/oikosbot/pull/47[#47] established.
+https://github.com/hyperpolymath/paretobot/pull/47[#47] established.
 +
 *Round one changed this partially:* `Confidence::Measured` is now produced for
 the first time, at `crates/oikosbot-telemetry/src/derive.rs:99`, for
@@ -340,7 +340,7 @@ dispatches on the `.ecl` **file stem** and applies hardcoded Rust thresholds.
 claim to implement: `policies/energy_threshold.ecl` declares `> 50.0 J` **per
 function**; the builtin fires at `> 1000 J` **total**.
 +
-*Mitigated, not fixed*, in https://github.com/hyperpolymath/oikosbot/pull/59[#59]:
+*Mitigated, not fixed*, in https://github.com/hyperpolymath/paretobot/pull/59[#59]:
 every builtin evaluation now emits `::warning::… file contents NOT parsed`. It
 is loud, and still fake.
 
@@ -372,9 +372,9 @@ downstream.
 | — | *Resolved:* the estate-wide `startup_failure` epidemic (GitHub's Actions
 workflow-lockfile enforcement) is cured for this repo —
 `.github/workflows/actions.lock` shipped in
-https://github.com/hyperpolymath/oikosbot/pull/61[#61]. Reusable-caller
+https://github.com/hyperpolymath/paretobot/pull/61[#61]. Reusable-caller
 permissions fixed in
-https://github.com/hyperpolymath/oikosbot/pull/63[#63].
+https://github.com/hyperpolymath/paretobot/pull/63[#63].
 
 | — | *Resolved 2026-09-26:* two red checks on `main` that had nothing to do
 with each other. `Hypatia` was failing on **one** high/critical finding —
@@ -425,16 +425,16 @@ specifying it correctly. *Fix:* drop the two structurally unsatisfiable
 contexts, rename the Guix one to match the job, and confirm the fourth.
 +
 *Reproduce:*
-`comm -23 <(gh api repos/hyperpolymath/oikosbot/rules/branches/main -q '.[]|select(.type=="required_status_checks")|.parameters.required_status_checks[].context'|sort -u) <(gh pr checks <PR> | cut -f1 | sort -u)`
+`comm -23 <(gh api repos/hyperpolymath/paretobot/rules/branches/main -q '.[]|select(.type=="required_status_checks")|.parameters.required_status_checks[].context'|sort -u) <(gh pr checks <PR> | cut -f1 | sort -u)`
 
 | `STRUCTURAL` | *The consumer fleet is still dark.* Fifteen estate repos carry
 `.github/workflows/oikosbot.yml` pinned to `oikosbot@bb95ab50` (v0.1.0), all
 merged — but each needs its **own** Actions lockfile before its workflows can
-start. Until then OikosBot is installed everywhere and running nowhere. This is
+start. Until then Paretobot is installed everywhere and running nowhere. This is
 the single highest-value follow-up.
 
 | `HYGIENE` | *`scorecard.yml` runs per-push*; making it periodic is open as
-https://github.com/hyperpolymath/oikosbot/pull/64[#64].
+https://github.com/hyperpolymath/paretobot/pull/64[#64].
 
 | — | *Resolved 2026-09-26:* *`instant-sync.yml` was disabled*
 (`disabled_manually`) and undocumented. The workflow's header now records the
@@ -464,7 +464,7 @@ Recorded so it is not re-litigated:
 * *SARIF output* is schema-valid and demonstrably ingestible — 101 results
   accepted by GitHub code scanning on the `enaction-engine` pilot. The
   schema-invalid `fixes[]` block that had made *every* prior upload rejected was
-  removed in https://github.com/hyperpolymath/oikosbot/pull/45[#45], with a
+  removed in https://github.com/hyperpolymath/paretobot/pull/45[#45], with a
   regression test.
 * *Snapshot analysis is deterministic* — two independent `analyse` runs over
   frozen staging produce byte-identical `analysis.json`.
@@ -475,7 +475,7 @@ Compiled by direct inspection on 2026-08-07: `grep`/`find` over the working
 tree at `fix/path-keyed-gate-detection`, `gh` queries against the live
 repository for CI and issue state, and `jq` over
 `snapshots/2026-08-03/analysis.json` in
-https://github.com/hyperpolymath/oikosbot-estate[`hyperpolymath/oikosbot-estate`].
+https://github.com/hyperpolymath/paretobot-estate[`hyperpolymath/paretobot-estate`].
 Claims sourced from earlier sessions were re-verified before being repeated
 here; anything that could not be re-verified was dropped rather than restated.
 

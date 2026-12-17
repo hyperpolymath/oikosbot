@@ -30,7 +30,7 @@ link:EXPLAINME.adoc[`EXPLAINME.adoc`] and link:DEBT.adoc[`DEBT.adoc`].
 [NOTE]
 ====
 *Note — which product is this?*
-This document describes *OikosBot*, the code-analysis GitHub/GitLab App.
+This document describes *Paretobot*, the code-analysis GitHub/GitLab App.
 Its Rust analysis workspace is `crates/oikosbot-*`; its AffineScript port lives
 in link:bot-integration-affine/[`bot-integration-affine/`] (in-flight; the
 previous ReScript codebase at `bot-integration/` was retired on
@@ -39,10 +39,10 @@ Two similarly-named-but-*separate* projects are easy to confuse with this one
 (full breakdown in link:DISAMBIGUATION.adoc[`DISAMBIGUATION.adoc`]):
 the *oikos* DSL (a typed compiler for stock-flow consistent macroeconomic
 models) now lives in
-https://github.com/hyperpolymath/oikos-economics-accounting-dsl[`hyperpolymath/oikos-economics-accounting-dsl`];
+https://github.com/hyperpolymath/oikonomia[`hyperpolymath/oikonomia`];
 and *sustainabot* is a reserved member slot of
 https://github.com/hyperpolymath/gitbot-fleet[`hyperpolymath/gitbot-fleet`]
-(`bots/sustainabot/`), not OikosBot. They share the οἶκος root but are
+(`bots/sustainabot/`), not Paretobot. They share the οἶκος root but are
 otherwise unrelated.
 This document describes the *target* platform architecture; for current implementation status see link:README.adoc[README.adoc], link:EXPLAINME.adoc[EXPLAINME.adoc] and link:.machine_readable/descriptiles/STATE.a2ml[STATE.a2ml].
 ====
@@ -317,7 +317,7 @@ REST (`connectors/shared/openapi/verisim-api-v1.yaml`, base path `/api/v1`),
 gRPC federation (`connectors/shared/proto/verisim_federation.proto`), and a Zig
 FFI (`ffi/zig/`) client surface.
 
-VeriSimDB is v0.1.0 and OikosBot's runtime client is *deferred/gated* — the data
+VeriSimDB is v0.1.0 and Paretobot's runtime client is *deferred/gated* — the data
 layer is retargeted in design and config now; runtime wiring lands later (it
 depends on VeriSimDB maturing and on the AffineScript transport).
 
