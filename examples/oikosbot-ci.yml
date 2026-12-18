@@ -7,7 +7,7 @@
 # (mode, thresholds, excludes, languages).
 #
 # Usage: Copy this file to .github/workflows/oikosbot.yml in your repo.
-# Pin the container tag to a release once oikosbot tags releases.
+# Keep the digest in sync with action.yml during the GHCR migration.
 
 name: Sustainability Analysis
 
@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     container:
-      image: ghcr.io/hyperpolymath/oikos@sha256:c6a1279bb5db07d2215b5c00cf96af2bd59151cce26ce4e04825e438fc03579c
+      image: ghcr.io/hyperpolymath/oikos@sha256:0d983c758062305351a570c9b5bd4c213a450ef550aa0abaf3f41e04c072e45c
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
 

@@ -66,7 +66,7 @@ Existing assets are grandfathered; new ones are not.
 
 | `Publish Image`
 | push → `main`, `v*` tags, dispatch
-| Builds `Containerfile` and pushes `ghcr.io/hyperpolymath/oikos`. Path-filtered
+| Builds `Containerfile` and pushes `ghcr.io/hyperpolymath/paretobot`. Path-filtered
 to `crates/**`, the manifests, the `Containerfile`, `.dockerignore` and its own
 file, so a docs-only change does not rebuild the image.
 
@@ -208,6 +208,23 @@ maintained from. Where that is true, Rust changes are verified in CI only:
 keep them small and reviewable, say so plainly in the PR, and prefer a PR over
 `main` so the branch-filtered gates actually run.
 
+== GHCR package migration
+
+The repository rename left the old package at `ghcr.io/hyperpolymath/oikos`.
+Keep it available for existing digest pins. The Action and example use the
+image from link:https://github.com/hyperpolymath/paretobot/actions/runs/50127346595[build 50127346595]
+until the new package is ready. The CLI command remains `oikosbot`.
+
+. After the first successful publish to `ghcr.io/hyperpolymath/paretobot`,
+  check its repository link and visibility. Obtain owner approval before
+  making the package public.
+. Use the image digest from the build step, not the attestation tag.
+  Verify the provenance against the publishing workflow and commit, then
+  run `bash tests/test-container-contract.sh "$image"` on that exact image.
+. Update both `action.yml` and `examples/oikosbot-ci.yml` in one reviewed
+  change. Run `bash tests/test-action-image-resolves.sh` to check anonymous
+  access before merging. Keep the current pins if any check fails.
+
 == Pre-release checklist (GitHub Marketplace)
 
 The Action is the release unit: `action.yml` plus the container image it pins.
@@ -215,7 +232,7 @@ The Action is the release unit: `action.yml` plus the container image it pins.
 1. `main` is green across CI, CodeQL, Governance, Hypatia, Workflow Security
    Linter, Secret Scanner and Language Policy.
 2. `Publish Image` has succeeded on the release commit, and
-   `ghcr.io/hyperpolymath/oikos@sha256:<digest>` resolves.
+   `ghcr.io/hyperpolymath/paretobot@sha256:<digest>` resolves.
 3. `action.yml`'s pinned `image` digest is updated to that digest (never to a
    mutable tag), and the version in the root `Cargo.toml` matches the release.
 4. The inputs documented in link:usage.adoc[the end-user guide] match
