@@ -58,7 +58,8 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target
-          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          # highs-sys stores the absolute checkout path in its CMake cache.
+          key: cargo-${{ github.event.repository.name }}-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
       # rustup honors rust-toolchain.toml; no third-party toolchain action.
       # NB: the default workspace deliberately EXCLUDES crates/oikosbot-fleet so
       # Paretobot builds with no dependency on hyperpolymath/gitbot-fleet.
