@@ -2,10 +2,8 @@
 # This workflow is managed by gh actions-lock.
 # SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 #
-# Publish the OikosBot CLI image to GHCR as ghcr.io/hyperpolymath/oikos so the
-# "oikos" package links back to this repo via the org.opencontainers.image.source
-# label injected by metadata-action. NB the image/package name is "oikos" while
-# the binary and repo are "oikosbot" — the mismatch is intentional.
+# Keep the GHCR destination and the attestation subject in sync.
+# Existing digest pins still need the legacy oikos package.
 name: Publish Image
 on:
   push:
@@ -28,9 +26,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build-push:
-    name: Build and push oikos image
+    name: Build and push paretobot image
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      IMAGE_NAME: ghcr.io/hyperpolymath/paretobot
     permissions:
       contents: read
       packages: write
@@ -51,7 +51,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6.2.0
         with:
-          images: ghcr.io/hyperpolymath/oikos
+          images: ${{ env.IMAGE_NAME }}
           flavor: |
             latest=false
           tags: |
@@ -64,10 +64,10 @@ jobs:
           context: .
           file: ./Containerfile
           load: true
-          tags: oikosbot:verify
+          tags: paretobot:verify
           cache-from: type=gha
       - name: Test candidate contract
-        run: bash tests/test-container-contract.sh oikosbot:verify
+        run: bash tests/test-container-contract.sh paretobot:verify
       - name: Build and push
         id: push
         uses: docker/build-push-action@v7.4.0
@@ -82,6 +82,6 @@ jobs:
       - name: Attest container provenance
         uses: actions/attest-build-provenance@v4.2.2
         with:
-          subject-name: ghcr.io/hyperpolymath/oikos
+          subject-name: ${{ env.IMAGE_NAME }}
           subject-digest: ${{ steps.push.outputs.digest }}
           push-to-registry: true

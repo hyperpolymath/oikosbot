@@ -1,11 +1,8 @@
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 #
-# OikosBot CLI — ecological & economic code analysis.
-#
-# Published as ghcr.io/hyperpolymath/oikos. NB: the GHCR package is named
-# "oikos" while the binary and repo are "oikosbot" — that mismatch is
-# intentional (the package being (re)linked is "oikos").
+# Paretobot CLI — ecological & economic code analysis.
+# GHCR target: ghcr.io/hyperpolymath/paretobot. The CLI remains oikosbot.
 #
 # Multi-stage, glibc-consistent (rust:slim builder -> debian:slim runtime),
 # non-root. The oikosbot-fleet bridge is excluded from the default workspace,
@@ -39,8 +36,8 @@ WORKDIR /home/oikos
 HEALTHCHECK --interval=30s --timeout=3s CMD ["oikosbot", "--version"]
 ENTRYPOINT ["oikosbot"]
 CMD ["--help"]
-LABEL org.opencontainers.image.title="oikos (OikosBot CLI)" \
-      org.opencontainers.image.description="Ecological & economic code analysis CLI (oikosbot-cli binary)" \
-      org.opencontainers.image.source="https://github.com/hyperpolymath/oikosbot" \
+LABEL org.opencontainers.image.title="paretobot" \
+      org.opencontainers.image.description="Ecological & economic code analysis CLI (oikosbot binary)" \
+      org.opencontainers.image.source="https://github.com/hyperpolymath/paretobot" \
       org.opencontainers.image.licenses="MPL-2.0" \
       org.opencontainers.image.authors="Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>"

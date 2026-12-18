@@ -50,16 +50,16 @@ inputs:
     default: ''
   check:
     description: >-
-      Request comparison enforcement. In current source, missing calibration
-      evidence returns no-check (2), not success. The default image is an older
-      published artifact and may retain earlier behavior; adopt a newly tested
-      digest explicitly before relying on changed semantics. Use false for advice.
+      Request comparison enforcement. Missing calibration evidence returns
+      no-check (2). Use false for advice. Older image overrides may behave
+      differently.
     required: false
     default: 'false'
   image:
     description: 'Container image to run'
     required: false
-    default: 'ghcr.io/hyperpolymath/oikos@sha256:c6a1279bb5db07d2215b5c00cf96af2bd59151cce26ce4e04825e438fc03579c'
+    # Keep the legacy path until the new package passes anonymous pull and smoke tests.
+    default: 'ghcr.io/hyperpolymath/oikos@sha256:0d983c758062305351a570c9b5bd4c213a450ef550aa0abaf3f41e04c072e45c'
 
 outputs:
   output-file:
